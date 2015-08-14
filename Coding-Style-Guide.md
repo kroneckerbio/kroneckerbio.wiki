@@ -1,3 +1,40 @@
+### Variable names
+Variable names should follow snake case (e.g. `default_opts`, `n_con`, `i_obj`). Mathematical variables may retain their mathematical formatting (e.g. `k`, `dfdx`, `D`).
+
+### Loop variables
+Loop indexes should should with `i_` and end with the name of the array they are looping (e.g. `i_obj`, `i_con`, `i_k`).
+
+The length of the array should start with `n_` and end with the name of the array, unless the array has a mathematical name, in which case omit the underscore (e.g. `n_con`, `nx`, `nTq`). (The exception for math variables may be deprecated in the future.)
+
+There are often variables that are local to the body of a loop either because it is an element of the array being looped over or a temporary value being computed. (A variable is local if it is used locally even if Matlab's scoping rules allow it to be visible outside the loop.) Such variables may be named as the name of the array with `_i` appended (e.g. `con_i`, `x_i`, `dx0dT_i`). There are many cases where a better name is warranted, so this is a weak guidance.
+
+```
+discrete_times_all = cell(n_obj,1);
+for i_obj = 1:n_obj
+    [G_disc_i, temp] = obj(i_obj,i_con).G(ints(i_obj));
+    discrete_times_all{i_obj} = row(unique(temp));
+    G_disc = G_disc + opts.ObjWeights(i_obj,i_con) * G_disc_i;
+
+    Dk_i = obj(i_obj,i_con).dGdk(ints(i_obj));
+    Ds_i = obj(i_obj,i_con).dGds(ints(i_obj));
+    Dq_i = obj(i_obj,i_con).dGdq(ints(i_obj));
+    Dh_i = obj(i_obj,i_con).dGdh(ints(i_obj));
+    D_disc_i = [Dk_i(opts.UseParams); Ds_i(UseSeeds_i); Dq_i(UseInputControls_i); Dh_i(UseDoseControls_i)];
+
+    n_disc = numel(discrete_times_all{i_obj});
+    for i_disc = 1:n_disc
+        t_i = discrete_times_all{i_obj}(i_disc);
+        dydT_i = reshape(ints(i_obj).dydT(t_i), ny, inT);
+        dGdy_i = row(obj(i_obj,i_con).dGdy(t_i, ints(i_obj)));
+
+        % D = sum(dGdy(t) *{y.y} dydT(t), t) + dGdT
+        D_disc_i = D_disc_i + vec(dGdy_i * dydT_i); % _y * y_T -> _T -> T_
+    end
+
+    D_disc = D_disc + opts.ObjWeights(i_obj,i_con) * D_disc_i;
+end
+```
+
 ### Optional arguments
 Optional arguments should generally follow the following template:
 
