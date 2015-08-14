@@ -78,3 +78,6 @@ end
 The missing parameters are first assigned an empty matrix using nested `if` statements. The test should be if `nargin` is less than the index of the parameter. The temporary default value should be the empty matrix, so that the empty matrix can be used by the user to indicate an argument that they want to take the default value. Then all empty parameter values are converted to the appropriate default values.
 
 In rare cases, a parameter with an empty value may have meaning different from leaving that parameter off entirely. In such cases, the final default value should be assigned within the nested `if` block.
+
+### Final newlines
+All source files should end with a newline.
