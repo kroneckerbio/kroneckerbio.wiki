@@ -1,5 +1,5 @@
 ### Function names
-Top-level function names are those that form of the core of the KroneckerBio API. They are written in CamelCase (e.g. `LoadModelMassActionAmount`, `AddCompartment`, `FinalizeModel`). Many of the top-level function are generic. Only the generic functions are Pascal case; the specific implementations are in camelCase (see below). These functions always reside in the `Source` directory.
+Top-level function names are those that form of the core of the KroneckerBio API. They are written in CamelCase (e.g. `LoadModelMassActionAmount`, `AddCompartment`, `FinalizeModel`). Many of the top-level function are generic. Only the generic functions are CamelCase; the specific implementations are in camelCase (see below). These functions always reside in the `Source` directory.
 
 All functions that have utility outside of modeling are in lowercase, matching the naming conventions of Matlab when appropriate (e.g. `vec`, `normbndrnd`, `entropy`). This naming convention is intended to smooth over the holes that are plugged in the generic Matlab API by KroneckerBio. These functions are usually used internally by Kronecker, but sometimes they are just generally useful for Matlab programming. These function reside in either the `Source` directory or one of the compatibility directories.
 
