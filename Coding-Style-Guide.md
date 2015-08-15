@@ -11,9 +11,9 @@ All other functions are in camelCase. These functions are all functions whose on
 Variable names should follow snake case (e.g. `default_opts`, `n_con`, `i_obj`). Mathematical variables may retain their mathematical formatting (e.g. `k`, `dfdx`, `D`).
 
 ### Loop variables
-Loop indexes should should with `i_` and end with the name of the array they are looping (e.g. `i_obj`, `i_con`, `i_k`).
+Loop indexes should should start with `i_` and end with the name of the array they are looping, unless the array has a mathematical name, in which case omit the underscore (e.g. `i_obj`, `i_con`, `ik`).
 
-The length of the array should start with `n_` and end with the name of the array, unless the array has a mathematical name, in which case omit the underscore (e.g. `n_con`, `nx`, `nTq`). (The exception for math variables may be deprecated in the future.)
+The length of the array should start with `n_` and end with the name of the array, unless the array has a mathematical name, in which case omit the underscore (e.g. `n_con`, `nx`, `nTq`).
 
 There are often variables that are local to the body of a loop either because it is an element of the array being looped over or a temporary value being computed. (A variable is local if it is used locally even if Matlab's scoping rules allow it to be visible outside the loop.) Such variables may be named as the name of the array with `_i` appended (e.g. `con_i`, `x_i`, `dx0dT_i`). There are many cases where a better name is warranted, so this is a weak guidance.
 
