@@ -81,5 +81,14 @@ The missing parameters are first assigned an empty matrix using nested `if` stat
 
 In rare cases, a parameter with an empty value may have meaning different from leaving that parameter off entirely. In such cases, the final default value should be assigned within the nested `if` block.
 
+### Unused outputs
+Unused return values from function should be suppressed with a tilde:
+
+```
+[~, inds] = sort(A);
+```
+
+[This syntax has been present since Matlab 2009b.](http://blogs.mathworks.com/loren/2009/09/11/matlab-release-2009b-best-new-feature-or/).
+
 ### Final newlines
 All source files should end with a newline.
