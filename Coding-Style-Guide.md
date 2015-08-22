@@ -81,6 +81,9 @@ The missing parameters are first assigned an empty matrix using nested `if` stat
 
 In rare cases, a parameter with an empty value may have meaning different from leaving that parameter off entirely. In such cases, the final default value should be assigned within the nested `if` block.
 
+### Optional commas
+In Matlab, commas are optional in `[a, b]`. The commas should be present except when concatenating strings, in which case they should be absent.
+
 ### Unused outputs
 Unused return values from function should be suppressed with a tilde:
 
