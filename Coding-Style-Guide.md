@@ -92,3 +92,6 @@ Unused return values from function should be suppressed with a tilde:
 
 ### Final newlines
 All source files should end with a newline.
+
+### Length
+Never under any circumstances use the Matlab function `length`. It is severely broken. Use `numel` instead.
