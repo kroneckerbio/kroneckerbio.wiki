@@ -1,4 +1,3 @@
-# Development of release 0.6
 This wiki page is for followup of the meeting on 11/2. Go ahead and add your changes here.
 
 ## Target Audience and Use Cases
