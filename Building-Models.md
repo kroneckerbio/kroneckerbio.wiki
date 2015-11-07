@@ -18,7 +18,7 @@ m = AddOutput(m, 'C', 'C');
 m = AddParameter(m, 'kf', 5);
 m = AddParameter(m, 'kr', 3);
 
-m = AddReaction(m, '', 'A', 'B', 'C', '', 'kf', 'kr');
+m = AddReaction(m, '', {'A', 'B'}, 'C', 'kf', 'kr');
 
 m = FinalizeModel(m);
 ```
@@ -47,6 +47,6 @@ kr 3
 A B C 0 kf kr
 ```
 
-3. **SBML mass action model.** KroneckerBio can read SBML files with the help of the Matlab Simbiology toolbox. Using the KroneckerBio function `LoadModelSbmlMassAction`, you can read SBML models or Simbiology model objects in as KroneckerBio mass action models. Of course, some SBML models are not mass action; an error will be thrown if the model cannot be represented as mass action.
+3. **SBML mass action model.** KroneckerBio can read SBML files with the help of the libSBML toolbox (included) or Simbiology (not so included). Using the KroneckerBio function `LoadModelSbmlMassAction`, you can read SBML models or Simbiology model objects in as KroneckerBio mass action models. Of course, some SBML models are not mass action; an error will be thrown if the model cannot be represented as mass action.
 
 4. **SBML analytic model** If the model is not a mass action model, almost all of KroneckerBio can still be used. All of the methods for simulation, fitting, parameter uncertainty, topology uncertainty, and experimental design are available. The only functions not available are those for modifying models, though Simbiology provides a programmatic and graphical interface for doing so before sending it to KroneckerBio.
