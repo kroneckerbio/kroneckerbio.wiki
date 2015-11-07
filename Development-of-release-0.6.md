@@ -21,6 +21,13 @@ List both the real problem and ideal ways to model it. Let's focus this section 
 ### Experimental design
 * Observation schemes: Comparing multiple ways to observe a model under certain experimental conditions without having to resimulate the entire system. Best modelled as observation schemes definable separate from experimental conditions; or as memoization of simulations.
 
+### Periodic systems
+* Peak optimization: Detect the peaks in a nonlinear periodic model and optimize the height and width. Best modelled as events that detect the derivative crossing zero and computation of gradient on parameters that affect the width and height of peaks.
+
+### Automatic equilibrium
+* Steady state: Start the simulation from a steady state, not the initial conditions. Best modelled as having a separation between initial conditions and start of experiment. Because biological models are turing complete, there is no way to find a steady state consistent with the initial conditions without simulating the system until it stops changing and no way to tell whether or not a system will ever reach steady state.
+* Periodic steady state: Start the simulation from the periodic steady state. Like a regular steady state, there is no guaranteed algorithm to find a periodic steady state. If there is a forcing function, it is pretty easy to find the period and then use that.
+
 ### General modelling
 * Put species in compartments: Even when this doesn't matter for the math, it is nice to be able to organize the species of a model. Best modelled as a special model type that organizes things biologically and builds the math stuff automatically.
 * Organize model: Classifying parameters, species, reaction, and compartments according to their true type, not their math type. See previous.
