@@ -1,8 +1,9 @@
 ### Prerequisites:
 
 * Matlab 2010a or higher
-* Optimization Toolbox for Matlab
-* Simbiology Toolbox for Matlab: only if you want to read SBML models into KroneckerBio
+* Symbolic Toolbox for Matlab: only if you want to build analytic models
+* Optimization Toolbox for Matlab: only if you want to do optimization
+* Global Optimization Toolbox for Matlab: only if you want to do global optimization
 
 ### To install KroneckerBio:
 
